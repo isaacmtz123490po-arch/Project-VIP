@@ -8,20 +8,25 @@ Asistente local de programación con opciones para conversar, crear apps sencill
 - Python y `llama-server` (`pkg install python llama-cpp`)
 - El modelo GGUF local en `~/Isaac/models/modelo-local.gguf` por defecto
 
-## Inicio
+## Primera instalación
 
-Descomprime el proyecto en una carpeta aparte. Si el bot ISAAC ya está usando el modelo, detenlo primero para evitar cargar el modelo dos veces. Luego entra a la carpeta y ejecuta:
+Descomprime el proyecto en una carpeta aparte. Si el bot ISAAC está usando el modelo, detenlo primero para evitar cargar el modelo dos veces. Instala lo necesario una sola vez y crea el comando permanente:
 
 ```sh
 pkg install -y python llama-cpp
-bash iniciar.sh
+cd ~/Project-VIP
+bash instalar.sh
 ```
 
-Si el modelo está en otra ruta:
+Después de eso, cada vez que quieras abrirlo, basta con escribir:
 
 ```sh
-ISAAC_MODEL=/ruta/completa/modelo.gguf python app.py
+isaacvip
 ```
+
+El modelo GGUF se descarga solo la primera vez y permanece guardado en `~/Isaac/models/`; al volver a iniciar se reutiliza desde el teléfono. **No se vuelve a descargar ni hay que volver a instalar paquetes** al ejecutar `isaacvip`. Cerrar el programa termina la sesión, y el comando lo vuelve a abrir.
+
+Si el modelo está en otra ruta, antes de `bash instalar.sh` puedes usar `ISAAC_MODEL=/ruta/completa/modelo.gguf bash instalar.sh`.
 
 ## Menú
 
