@@ -22,12 +22,12 @@ if [ ! -f "$MODEL" ]; then
 fi
 
 mkdir -p "$PREFIX/bin"
-cat > "$PREFIX/bin/isaacvip" <<EOF
+cat > "$PREFIX/bin/VIP" <<EOF
 #!/data/data/com.termux/files/usr/bin/bash
 set -euo pipefail
 export ISAAC_MODEL="${ISAAC_MODEL:-$HOME/Isaac/models/modelo-local.gguf}"
 exec bash "$PROJECT_DIR/iniciar.sh" "\$@"
 EOF
-chmod 700 "$PREFIX/bin/isaacvip"
-echo "Listo. Para abrir ISAAC DEV cuando quieras, escribe: isaacvip"
-echo "El modelo ya está guardado; al volver a abrirlo no se descarga otra vez."
+chmod 700 "$PREFIX/bin/VIP"
+echo "Listo. Para abrir ISAAC DEV cuando quieras, escribe: VIP"
+echo "El programa y el modelo quedan guardados en el teléfono; no se vuelven a descargar al abrirlo."
